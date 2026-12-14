@@ -1,0 +1,102 @@
+/* Diseño adaptable. La estructura y el contenido siguen siendo legibles sin assets 3D. */
+@media (max-width: 1200px) {
+  .nav-shell { gap: 17px; }
+  .main-nav { gap: 21px; }
+  .hero-copy { grid-template-columns: 1.1fr .9fr; column-gap: 36px; }
+  .hero h1 { font-size: clamp(57px,7.2vw,92px); }
+  .technology { grid-template-columns: 1fr; gap: 18px; }
+  .tech-heading p br { display: none; }
+}
+@media (max-width: 970px) {
+  :root { --header-height: 66px; }
+  .nav-shell { position: relative; }
+  .menu-toggle { display: inline-grid; order: 3; }
+  .main-nav { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; border: 1px solid var(--line); border-radius: 11px; padding: 12px 20px; background: white; box-shadow: var(--shadow); flex-direction: column; gap: 2px; align-items: stretch; }
+  .main-nav.is-open { display: flex; }
+  .nav-link { padding: 12px 5px; }
+  .nav-link::after { right: auto; width: 35px; bottom: 4px; }
+  .header-cv { margin-left: auto; }
+  .hero-copy { column-gap: 22px; grid-template-columns: 1fr .95fr; }
+  .hero-description { font-size: 16px; }
+  .hero h1 { font-size: clamp(51px,7.5vw,75px); }
+  .capabilities { gap: 10px; }
+  .capability { padding: 15px 11px; min-height: 126px; }
+  .capability h2 { font-size: 13px; }
+  .section-heading { gap: 17px; }
+  .section-heading .section-index { min-width: 148px; }
+  .section-statement { padding-left: 17px; font-size: 28px; }
+  .section-heading .button { padding-inline: 12px; font-size: 12px; }
+  .projects-grid { gap: 14px; }
+  .project-info,.project-compact .project-info { padding: 19px; }
+  .project-meta { font-size: 11px; }
+  .tech-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .about,.contact { gap: 34px; }
+  .footer-inner { flex-wrap: wrap; gap: 16px; }
+}
+@media (max-width: 700px) {
+  :root { --side-space: 21px; --header-height: 64px; }
+  .nav-shell { gap: 10px; }
+  .brand { gap: 9px; }
+  .brand img { width: 43px; height: 33px; }
+  .brand-text { padding-left: 10px; }
+  .brand-text strong { font-size: 13px; }
+  .brand-text small { font-size: 10px; }
+  .header-cv { display: none; }
+  .menu-toggle { margin-left: auto; }
+  .hero { padding: 48px 0 30px; }
+  .hero-copy { display: block; }
+  .hero h1 { font-size: clamp(51px,12vw,78px); }
+  .hero-eyebrow { font-size: 10px; letter-spacing: .105em; gap: 6px; margin-bottom: 19px; }
+  .hero-eyebrow i { width: 20px; margin-left: 1px; }
+  .hero-description { max-width: 510px; margin: 21px 0; font-size: 16px; }
+  .hero-actions { gap: 9px; }
+  .hero-actions .button { padding-inline: 14px; font-size: 13px; }
+  .quick-stack { margin-top: 25px; }
+  .quick-stack li { font-size: 12px; padding: 0 9px; }
+  .quick-stack .icon { width: 18px; height: 18px; }
+  .capabilities { grid-template-columns: repeat(6,1fr); gap: 10px; }
+  .capability { grid-column: span 2; padding: 15px 11px; min-height: 125px; border-radius: 12px; }
+  .capability:nth-last-child(2),.capability:last-child { grid-column: span 3; }
+  .capability-icon { width: 37px; height: 37px; padding: 7px; }
+  .capability h2 { font-size: 13px; }
+  .section-spacing { margin-top: 55px; }
+  .section-heading { display: grid; grid-template-columns: 1fr; gap: 15px; }
+  .section-heading .section-index { min-width: 0; }
+  .section-index h2 { font-size: 15px; }
+  .section-index h2 br { display: none; }
+  .section-index span { font-size: 13px; margin-bottom: 6px; }
+  .section-statement { padding-left: 0; border-left: 0; font-size: clamp(27px,6vw,38px); }
+  .section-heading .button { margin-left: 0; width: fit-content; font-size: 13px; }
+  .projects-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
+  .project-featured { grid-row: auto; }
+  .project-info,.project-compact .project-info { padding: 20px; }
+  .project-info h3,.project-compact .project-info h3 { font-size: 28px; }
+  .project-info p,.project-compact .project-info p { font-size: 15px; }
+  .project-cover img { object-fit: contain; }
+  .compact-cover { margin: 12px 12px 0; }
+  .compact-cover img { max-height: none; }
+  .tech-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .tech-card { min-height: 94px; }
+  .about,.contact { grid-template-columns: 1fr; gap: 20px; padding-top: 39px; }
+  .about h2,.contact h2 { font-size: 38px; }
+  .principles { border: 0; padding: 0; }
+  .principles li { padding: 17px 0; }
+  .contact { padding-bottom: 39px; }
+  .contact-form { padding: 18px; }
+  .form-row { grid-template-columns: 1fr; gap: 15px; }
+  .form-bottom { flex-wrap: wrap; justify-content: space-between; }
+  .footer-inner { display: grid; gap: 13px; }
+  .footer-inner > small { text-align: left; }
+  .footer-motto::before { display: none; }
+  .hero.has-visuals,.about.has-visuals,.contact.has-visuals { grid-template-columns: 1fr; }
+}
+@media (max-width: 375px) {
+  :root { --side-space: 16px; }
+  .hero h1 { font-size: 47px; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .button { font-size: 12px; min-height: 44px; padding-inline: 10px; gap: 6px; }
+  .quick-stack li { padding-inline: 7px; font-size: 11px; }
+  .capability { padding: 13px 8px; }
+  .capability h2 { font-size: 12px; }
+  .about h2,.contact h2 { font-size: 33px; }
+}

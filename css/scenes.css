@@ -1,0 +1,496 @@
+/*
+ * FASE 03 — ESCENAS COMPLETAS POR SECCIÓN
+ *
+ * Las composiciones, objetos, reflejos y materiales existen en seis archivos
+ * raster. El CSS solo ajusta tamaño, recorte, posición y superficies funcionales.
+ * No se incrustan textos, iconos de navegación, botones ni formularios.
+ */
+:root {
+  --scene-hero: url('../assets/images/scenes/01-inicio.webp');
+  --scene-capabilities: url('../assets/images/scenes/02-capacidades.webp');
+  --scene-projects: url('../assets/images/scenes/03-proyectos.webp');
+  --scene-technology: url('../assets/images/scenes/04-tecnologias.webp');
+  --scene-about: url('../assets/images/scenes/05-sobre-mi.webp');
+  --scene-contact: url('../assets/images/scenes/06-contacto.webp');
+  --scene-base: #e3dff3;
+  --scene-width: min(100vw, calc(var(--max-width) / .9));
+  --ink: #201e31;
+  --heading: #28243b;
+  --muted: #383348;
+  --subtle: #575068;
+  --violet: #6136a8;
+  --line: #c6bedb;
+  --surface: #f2eef9;
+  --panel-edge: rgba(255,255,255,.85);
+  --panel-shadow: 0 2px 4px #4e40651a, 0 8px 20px #52406d21;
+}
+
+body { background: var(--scene-base); }
+main.layout { position: relative; isolation: isolate; }
+
+/* Full-bleed art behind the live DOM. The scene's width is capped to maintain
+   the reference alignment on very wide monitors. */
+.hero::before,
+.capabilities::before,
+.projects::before,
+.technology::before,
+.about::before,
+.contact::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 auto;
+  left: 50%;
+  width: var(--scene-width);
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-color: var(--scene-base);
+  opacity: 1;
+  border-radius: 0;
+  mask-image: linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);
+}
+.hero::before { background-image: var(--scene-hero); }
+.capabilities::before { background-image: var(--scene-capabilities); }
+.projects::before { background-image: var(--scene-projects); }
+.technology::before { background-image: var(--scene-technology); }
+.about::before { background-image: var(--scene-about); }
+.contact::before { background-image: var(--scene-contact); }
+
+/* La barra mantiene interacción y legibilidad; su superficie es discreta. */
+.site-header {
+  top: 0;
+  padding: 0 4%;
+  border-bottom: 1px solid #ffffff85;
+  background: rgba(228,224,243,.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 2px 12px #63577b15;
+}
+.nav-shell { min-height: var(--header-height); }
+.nav-link { color: #373047; }
+.nav-link.is-active { color: #20172c; }
+.nav-link::after { background: linear-gradient(90deg,#7333d5,#bc76ef); }
+.brand-text { border-left-color: #bbb1d0; }
+
+/* 01 — Inicio. La escena ya incluye el diamante, su órbita y el pedestal. */
+.hero.has-visuals {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  align-items: center;
+  min-height: clamp(360px, 32.8vw, 490px);
+  gap: clamp(18px, 3vw, 40px);
+  padding: clamp(27px, 4vw, 53px) 0 clamp(27px, 3.1vw, 42px);
+}
+.hero.has-visuals .hero-copy { z-index: 1; }
+.hero.has-visuals .hero-eyebrow { margin-bottom: 14px; }
+.hero.has-visuals h1 {
+  font-size: clamp(34px, 6vw, 96px);
+  font-size: clamp(34px, 15.4cqi, 96px);
+  line-height: 1.04;
+}
+.hero.has-visuals h1 em {
+  line-height: 1.17;
+  padding: .025em .11em .075em .035em;
+  text-shadow: none;
+}
+.hero h1 { color: #302d46; }
+h1 em, h2 em {
+  color: #7042ab;
+  background-image: linear-gradient(115deg,#5177ce 0%,#8255d4 45%,#a355cd 78%,#7850c0 100%);
+}
+.hero h1 .period { color: #6450a5; }
+.hero.has-visuals .hero-description { margin: 17px 0 20px; }
+.hero.has-visuals .quick-stack { margin-top: 22px; }
+.hero-visual,
+.about-visual,
+.contact-visual {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: none;
+  pointer-events: none;
+}
+/* Los botones reales no se dibujan en las escenas. */
+.button-dark {
+  border: 1px solid #42344f;
+  background: linear-gradient(170deg,#574767,#30263f 45%,#201b31 80%,#32253f);
+  box-shadow: 0 3px 8px #35264645, inset 0 1px 0 #ffffff55;
+}
+.button-dark:hover { background: linear-gradient(170deg,#6d588a,#342644 70%); }
+.button-light, .icon-button {
+  background: linear-gradient(150deg,#f9f7ff,#e4dff0);
+  border: 1px solid #c4bcd4;
+  box-shadow: 0 2px 6px #52426927, inset 0 1px 0 #fff;
+}
+.button-light:hover, .icon-button:hover { background: #f7efff; border-color: #a48acb; }
+
+/* 02 — Cinco placas de cristal FOTOGRÁFICAS. El fondo es una sola escena.
+   Solo las etiquetas y los pictogramas se colocan encima. */
+.capabilities {
+  isolation: isolate;
+  position: relative;
+  left: 50%;
+  width: var(--scene-width);
+  transform: translateX(-50%);
+  min-height: clamp(126px, 13vw, 188px);
+  align-items: stretch;
+  gap: clamp(7px, 1vw, 15px);
+  margin-top: 0;
+  padding: 0;
+}
+.capabilities::before {
+  background-size: 100% auto;
+  background-position: center 49%;
+  mask-image: linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+}
+.capability.glass-card {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: visible;
+  min-height: 0;
+  padding: 7px 14px 11px;
+  gap: 3px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  transition: color .2s ease;
+}
+.capability::before, .capability::after { display: none; }
+.capability:hover, .capability:focus-visible {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.capability-icon {
+  color: #423263;
+  background: transparent;
+  padding: 2px;
+  width: clamp(22px, 2.65vw, 39px);
+  height: clamp(22px, 2.65vw, 39px);
+  stroke-width: 1.8;
+}
+.capability:nth-child(2) .capability-icon { color: #2a5870; }
+.capability:nth-child(3) .capability-icon { color: #235e54; }
+.capability:nth-child(4) .capability-icon { color: #803c71; }
+.capability h2 {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  color: #251f35;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #fff;
+}
+.capability:nth-child(4) h2,
+.capability:nth-child(5) h2 { transform: translateX(-4px); }
+.capability:nth-child(5) h2 { transform: translateX(-7px); }
+@media (max-width: 700px) {
+  .capabilities::before { display: block; background-size: auto 100%; background-position: center; }
+  .capability.glass-card, .capability.glass-card:hover {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    transform: none;
+  }
+}
+
+/* 03 — Galería. Se conserva la captura auténtica de cada proyecto y su
+   botón; la imagen de la sección solo aporta el ambiente. */
+.section-spacing { margin-top: 0; }
+.projects { padding: clamp(26px,3.3vw,48px) 0 clamp(28px,3.2vw,46px); }
+.projects::before { background-size: cover; background-position: center bottom; }
+.section-heading { margin-bottom: 23px; }
+.section-index span { color: #543184; }
+.projects-heading .section-index span { font-size: clamp(16px,1.4vw,18px); }
+.projects-heading .section-index h2 { font-size: clamp(21px,2vw,25px); }
+.section-statement { border-color: #a99ec3; }
+.glass-card {
+  background: rgba(243,239,253,.79);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--panel-shadow);
+}
+.project-card {
+  background: linear-gradient(150deg,rgba(247,244,255,.86),rgba(224,218,245,.8));
+  border: 1px solid #ffffffcf;
+  border-radius: 18px;
+  box-shadow: 0 4px 9px #49386724, 0 12px 26px #67518b19, inset 0 1px 0 #fff;
+}
+.project-card:hover { border-color: #dfccfb; box-shadow: 0 8px 22px #69529135; }
+.featured-cover, .compact-cover {
+  margin: 11px 11px 0;
+  border: 1px solid #c5bad9;
+  border-radius: 11px;
+  box-shadow: 0 3px 9px #43374c2b;
+  background: #e6dff0;
+}
+.project-cover img { object-fit: contain; }
+.project-cover figcaption {
+  background: rgba(240,235,249,.97);
+  border-top-color: #cac0dd;
+  color: #514760;
+}
+.project-id {
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #543088;
+  background: #e1d1f7;
+}
+.project-meta { font-size: 14px; }
+.project-info p, .project-compact .project-info p { font-size: 16px; line-height: 1.62; }
+.tags li, .project-features li { font-size: 14px; }
+.project-cover figcaption { font-size: 13px; }
+.tags li {
+  background: rgba(242,238,252,.9);
+  border-color: #d7cee8;
+  color: #3e354c;
+  border-radius: 8px;
+}
+.project-text-card { background: rgba(235,230,249,.85); }
+.text-button {
+  padding: 7px 10px;
+  border: 1px solid #c8bddc;
+  border-radius: 999px;
+  background: #f0ebfa;
+  color: #543187;
+  box-shadow: 0 2px 5px #4a3d5c1c;
+}
+.text-button:hover { color: #3d245e; background: #f9f4ff; }
+
+/* 04 — Tecnologías. La peana ovalada está en la imagen; las baldosas son
+   HTML sin pseudo-elementos tridimensionales. */
+.technology {
+  grid-template-columns: minmax(185px, 23%) minmax(0,1fr);
+  gap: clamp(16px,2vw,28px);
+  min-height: clamp(154px,15vw,217px);
+  padding: 13px 0 34px;
+  align-items: center;
+}
+.technology::before {
+  background-size: 100% auto;
+  background-position: center 58%;
+}
+.tech-grid { grid-template-columns: repeat(9,minmax(0,1fr)); padding: 0; gap: 9px; }
+.tech-card {
+  background: rgba(244,240,253,.5);
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 12px;
+  min-height: 72px;
+  padding: 9px 4px;
+  gap: 8px;
+  box-shadow: 0 3px 8px rgba(83,69,113,.13), inset 0 1px 0 rgba(255,255,255,.62);
+}
+.tech-card .icon { color: #30253e; }
+.tech-card:hover { background: rgba(249,245,255,.72); border-color: #b6a0d9; }
+.tech-card span { font-size: 16px; }
+.tech-heading > span { font-size: 16px; }
+.tech-heading h2 { font-size: 22px; }
+.tech-heading p { font-size: 18px; }
+
+/* 05 — Sobre mí: la escultura ocupa la izquierda de la escena. */
+.about.has-visuals {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.06fr) minmax(0,.94fr);
+  min-height: clamp(290px,25vw,385px);
+  gap: clamp(18px,2.8vw,39px);
+  padding: 25px 0 36px;
+  border: 0;
+}
+.about-visual { min-height: 1px; }
+.about.has-visuals .principles li { border-bottom-color: #c8bfdc; }
+.about.has-visuals .about-copy > p:not(.eyebrow) { font-size: 18px; line-height: 1.7; }
+.about.has-visuals .principles h3 { font-size: 18px; }
+.about.has-visuals .principles p { font-size: 16px; }
+.principle-icon {
+  background: rgba(246,241,252,.86);
+  border: 1px solid #ffffffd9;
+  box-shadow: 0 3px 9px #54426924;
+}
+.principle-icon .icon { color: #4f336f; }
+
+/* 06 — Contacto: la órbita de la derecha está dibujada en la escena. */
+.contact.has-visuals {
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.29fr) minmax(0,.82fr);
+  gap: clamp(20px,2.6vw,36px);
+  min-height: clamp(340px,27.5vw,420px);
+  padding: 30px 0 45px;
+  border: 0;
+}
+.contact-visual { min-height: 1px; }
+.contact-form {
+  background: rgba(231,225,246,.86);
+  border: 1px solid #ffffffd9;
+  box-shadow: 0 4px 13px #54416929, inset 0 0 0 1px #e1d3f4;
+  border-radius: 17px;
+}
+.contact.has-visuals .contact-copy > p:not(.eyebrow) { font-size: 18px; line-height: 1.7; }
+.contact.has-visuals .social-links a, .contact.has-visuals .social-button { font-size: 16px; }
+.contact.has-visuals .field label { font-size: 15px; }
+.contact.has-visuals .field input, .contact.has-visuals .field textarea { font-size: 16px; }
+.contact.has-visuals .message-count,
+.contact.has-visuals .form-note,
+.contact.has-visuals .form-status { font-size: 14px; }
+.field input,.field textarea {
+  background: rgba(249,246,255,.8);
+  border: 1px solid #c7bddd;
+  box-shadow: inset 0 1px 2px #59446a12;
+}
+.field input:focus,.field textarea:focus { background: #fff; border-color: #a38ac8; }
+.field input::placeholder,.field textarea::placeholder { color: #6b6178; }
+.site-footer { background: #e4e0f3; border-top: 1px solid #fff9; }
+.site-footer .footer-brand .brand-text strong { font-size: 17px; }
+.site-footer .footer-brand .brand-text small { font-size: 14px; }
+.site-footer .footer-motto { font-size: 16px; }
+.site-footer .footer-inner > small { font-size: 15px; }
+.detail-dialog { background: #f5f1fa; border: 1px solid #cec1e0; }
+.dialog-projects button { background: #f9f5ff; }
+
+/* Adaptación del escenario cuando los elementos pasan a una nueva fila.
+   En lugar de estirar los cristales, se recorta el mismo fondo en su ranura. */
+@media (max-width: 1120px) {
+  .hero.has-visuals { min-height: 360px; }
+  .about.has-visuals {
+    grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr);
+    gap: 23px 28px;
+  }
+  .about.has-visuals .principles {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+  }
+  .about.has-visuals .principles li {
+    background: rgba(245,240,253,.84);
+    border: 1px solid #fff;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .contact.has-visuals {
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    gap: 20px 27px;
+  }
+  .about::before,.contact::before {
+    background-image: none;
+    background-color: var(--scene-base);
+    mask-image: none;
+  }
+  .about.has-visuals .about-visual {
+    display: block;
+    align-self: stretch;
+    min-height: 230px;
+    background: var(--scene-about) no-repeat left center / auto 100%;
+    border-radius: 18px;
+    mask-image: linear-gradient(to right,#000 87%,transparent);
+  }
+  .contact.has-visuals .contact-visual {
+    display: block;
+    min-height: 170px;
+    background: var(--scene-contact) no-repeat right center / auto 100%;
+    border-radius: 18px;
+    mask-image: linear-gradient(to right,transparent,#000 12%);
+  }
+}
+@media (max-width: 1200px) {
+  .technology { grid-template-columns: minmax(0,1fr); min-height: 0; padding: 25px 0; gap: 14px; }
+  .technology::before { background-image: none; }
+  .tech-grid {
+    padding: 14px 12px 25px;
+    border-radius: 15px;
+    background: var(--scene-technology) no-repeat right center / 135% auto;
+  }
+  .tech-card { min-height: 84px; }
+}
+@media (max-width: 970px) {
+  .main-nav { background: #f2edf9; border-color: #d0c4e1; }
+}
+/* En teléfonos, los textos nunca pisan la zona de la pieza de cristal. */
+@media (max-width: 760px) {
+  .hero.has-visuals {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+    padding: 33px 0 15px;
+    min-height: 0;
+  }
+  .hero::before { background-image: none; background-color: var(--scene-base); }
+  .hero.has-visuals .hero-visual {
+    display: block;
+    height: clamp(206px,55vw,335px);
+    margin: 0;
+    width: 100%;
+    border-radius: 17px;
+    background: var(--scene-hero) no-repeat 86% center / auto 100%;
+    mask-image: linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);
+  }
+  .hero.has-visuals h1 {
+    font-size: clamp(34px,11.6vw,78px);
+    font-size: clamp(34px,15.4cqi,86px);
+  }
+  .capabilities {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    min-height: 0;
+    gap: 8px;
+    padding: 4px 0 12px;
+  }
+  .capabilities::before { display: none; }
+  .capability.glass-card,
+  .capability.glass-card:hover {
+    grid-column: auto;
+    border-radius: 12px;
+    min-height: clamp(112px,18vw,145px);
+    background-image: var(--scene-capabilities);
+    background-repeat: no-repeat;
+    background-size: 500% auto;
+    background-position: var(--plaque-position,50%) center;
+    overflow: hidden;
+    padding: 7px;
+    gap: 3px;
+  }
+  .capability:nth-child(1) { --plaque-position: 4%; }
+  .capability:nth-child(2) { --plaque-position: 28%; }
+  .capability:nth-child(3) { --plaque-position: 50%; }
+  .capability:nth-child(4) { --plaque-position: 74%; }
+  .capability:nth-child(5) { --plaque-position: 96%; }
+  .capability:nth-last-child(2),.capability:last-child { grid-column: auto; }
+  .capability h2 { font-size: 12px; }
+  .capability-icon { width: 28px; height: 28px; }
+  .projects::before {
+    background-size: auto 100%;
+    mask-image: linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);
+  }
+  .about.has-visuals,.contact.has-visuals {
+    grid-template-columns: minmax(0,1fr);
+    gap: 17px;
+  }
+  .about.has-visuals .about-visual,
+  .contact.has-visuals .contact-visual {
+    height: clamp(200px,45vw,280px);
+    min-height: 0;
+    mask-image: linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+  }
+  .about.has-visuals .principles {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .contact.has-visuals .contact-copy { grid-row: 1; grid-column: 1; }
+  .contact.has-visuals .contact-form { grid-row: 2; grid-column: 1; }
+  .contact.has-visuals .contact-visual { grid-row: 3; grid-column: 1; }
+  .contact.has-visuals .contact-visual { background-position: right center; }
+}
+@media (max-width: 510px) {
+  .capabilities { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .capability.glass-card { min-height: clamp(112px,31vw,150px); }
+  .capability:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 8px) / 2);
+    justify-self: center;
+  }
+  .tech-grid { background-size: auto 100%; }
+}
+@media (forced-colors: active) {
+  h1 em,h2 em { background: none; -webkit-text-fill-color: currentColor; }
+  .glass-card,.button,.icon-button { border: 1px solid ButtonText; }
+}

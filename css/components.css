@@ -1,0 +1,42 @@
+/* Componentes con superficies físicas discretas: bordes finos, blancos reales y
+   sombras moderadas. El cristal se expresa por transparencia, no por brillos artificiales. */
+.glass-card { background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.button { border: 1px solid transparent; border-radius: 999px; padding: 12px 19px; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; white-space: nowrap; font-size: 14px; font-weight: 700; line-height: 1.15; transition: background .18s, border-color .18s, box-shadow .18s; -webkit-tap-highlight-color: transparent; }
+.button .icon { width: 17px; height: 17px; }
+.button-dark { color: #fff; background: #202132; border-color: #202132; box-shadow: 0 2px 5px #16172214; }
+.button-dark:hover { background: #343047; border-color: #343047; }
+.button-light { color: var(--ink); background: white; border-color: #d8d8e4; box-shadow: 0 1px 2px #16172207; }
+.button-light:hover { border-color: #9c7acb; background: #fdfbff; }
+.icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); background: #fff; transition: border-color .18s ease; }
+.icon-button:hover { border-color: #aa8ed1; }
+.icon-button .icon { width: 20px; height: 20px; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; gap: 12px; white-space: nowrap; }
+.brand img { width: 48px; height: 36px; }
+.brand-text { display: grid; line-height: 1.2; border-left: 1px solid #dbdbe4; padding-left: 12px; }
+.brand-text strong { font-weight: 700; font-size: 15px; letter-spacing: -.045em; }
+.brand-text small { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.section-index span { font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: .08em; display: block; color: var(--violet); margin-bottom: 9px; }
+.section-index h2 { font-size: 18px; letter-spacing: .025em; font-weight: 700; line-height: 1.14; }
+.section-index p { color: var(--muted); font-size: 14px; margin-top: 9px; line-height: 1.45; }
+.section-heading { display: flex; align-items: center; gap: 26px; margin-bottom: 24px; }
+.section-heading .section-index { flex-shrink: 0; min-width: 179px; }
+.section-statement { font-family: var(--font-display); color: var(--heading); font-size: clamp(25px, 2.8vw, 38px); font-weight: 700; line-height: 1.13; letter-spacing: -.045em; border-left: 1px solid var(--line); padding-left: 26px; }
+.section-heading .button { margin-left: auto; }
+.tags { display: flex; gap: 7px; flex-wrap: wrap; }
+.tags li { border: 1px solid #e4e4ec; background: #f9f9fc; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #424352; padding: 5px 8px; white-space: nowrap; line-height: 1.25; }
+.tags .icon { width: 15px; height: 15px; }
+.visual-slot { display: none; }
+.detail-dialog { padding: 28px; border: 1px solid var(--line); border-radius: 19px; width: min(585px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 25px 80px #19162c33; }
+.detail-dialog::backdrop { background: #17172266; backdrop-filter: blur(3px); }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+.detail-dialog h2 { font-size: 33px; letter-spacing: -.04em; margin-bottom: 16px; }
+.detail-dialog p { color: var(--muted); margin-bottom: 15px; }
+.detail-dialog h3 { font-size: 18px; margin: 18px 0 8px; }
+.detail-dialog ul { padding-left: 20px; list-style: disc; color: var(--muted); }
+.detail-dialog li { margin: 6px 0; }
+.dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.dialog-projects { display: grid; gap: 10px; }
+.dialog-projects button { text-align: left; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; }
+.dialog-projects button p { margin: 3px 0 0; font-size: 13px; }
+.dialog-projects button:hover { border-color: #b7a0d9; background: #fbf9ff; }
+.draft-message { white-space: pre-wrap; overflow-wrap: anywhere; background: #f8f7fb; border: 1px solid var(--line); border-radius: 10px; padding: 13px; font-family: var(--font-body); font-size: 14px; }

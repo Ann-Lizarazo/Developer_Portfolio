@@ -1,1 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Ana C. Lizarazo, desarrolladora web junior. Proyectos y conocimientos en JavaScript, HTML, CSS y Bootstrap.">
+  <meta name="theme-color" content="#fafafd">
+  <title>Ana C. Lizarazo | ¡Bienvenidos! Soy Ana.</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/visuals.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- Iconografía propia, agrupada para funcionar también sin un servidor. -->
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15 9 12c3-6 7-9 12-9 0 5-3 9-9 12Zm-3-3H5l-3 5 6-1m4-1v4l-5 3 1-6m-3 3-3 3"/><circle cx="16.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.7-3c-.6-1-.1-2 1-2H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="10" r=".5"/><circle cx="10.5" cy="6.5" r=".5"/><circle cx="15" cy="7.5" r=".5"/><circle cx="18" cy="11" r=".5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5v14M12 5c-2-4-7-2-7 2-4 1-4 7-1 8-1 4 4 7 8 4m0-14c2-4 7-2 7 2 4 1 4 7 1 8 1 4-4 7-8 4M5 7c2 0 3 2 3 4m-4 4c2 0 4 1 4 3m11-11c-2 0-3 2-3 4m4 4c-2 0-4 1-4 3"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7Z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9m-7 0h7v7"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5v-13M4 12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 7.5v9m12-8c0 6-4 8-12 8"/></symbol>
+    <symbol id="i-java" viewBox="0 0 24 24"><path d="M9 2c5 2-4 4 1 7m4-7c4 3-3 4 0 7M5 11h12v2c0 4-2 6-6 6s-6-2-6-6Zm12 0h2c4 0 3 5-2 5M3 21h17"/></symbol>
+    <symbol id="i-spring" viewBox="0 0 24 24"><path d="M21 3c-1 7 4 14-4 18-7 3-14-2-13-9 1-5 5-7 11-6l6-3Z"/><path d="M3 21c4-6 9-6 15-11M7 17c-1-3 1-5 5-7"/></symbol>
+    <symbol id="i-js" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 9v6c0 2-2 2-3 1m10-6c-2-2-5 0-3 2l2 1c3 2 0 5-3 3"/></symbol>
+    <symbol id="i-html" viewBox="0 0 24 24"><path d="M4 3h16l-1.5 17L12 22l-6.5-2Z"/><path d="M8 7h8l-.4 4H8.5l.4 5 3.1 1 3.1-1 .3-2"/></symbol>
+    <symbol id="i-css" viewBox="0 0 24 24"><path d="M4 3h16l-1.5 17L12 22l-6.5-2Z"/><path d="M8 7h8l-.6 4H10l5 1-.4 4-2.6 1-3-1-.2-2"/></symbol>
+    <symbol id="i-bootstrap" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 7v10h4a2.5 2.5 0 0 0 0-5h-4m4 0a2.5 2.5 0 0 0 0-5H9"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7.5 15h9m-7 2 2 2 4-4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1 .3-2 1-2.5 3-.3 6-1.5 6-6.5 0-1.5-.5-2.5-1.4-3.5.2-1 .2-2.2-.2-3.5-1.5 0-2.7.7-3.8 1.5a13 13 0 0 0-7.2 0C8.3 2.7 7.1 2 5.6 2c-.4 1.3-.4 2.5-.2 3.5C4.5 6.5 4 7.5 4 9c0 5 3 6.2 6 6.5.7.5 1 1.5 1 2.5v4"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10h.01M11 17v-7m0 2c2-4 6-2 6 1v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 8 9-8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 10h18v8H3ZM5 18v3m14-3v3M6 14h2m8 0h2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  </svg>
 
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="nav-shell layout">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img src="assets/icons/logo.svg" alt="" width="54" height="40">
+      </a>
+      <button type="button" id="menu-toggle" class="menu-toggle icon-button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menú"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-menu"/></svg></button>
+      <nav id="navigation" class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link is-active" href="#inicio" aria-current="location">Inicio</a>
+        <a class="nav-link" href="#proyectos">Proyectos</a>
+        <a class="nav-link" href="#tecnologias">Tecnologías</a>
+        <a class="nav-link" href="#sobre-mi">Sobre mí</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+      </nav>
+      <button type="button" class="button button-dark header-cv" data-cv>Descargar CV <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-download"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="layout" tabindex="-1">
+    <section class="hero has-visuals section-anchor" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">PORTAFOLIO <span>/</span> DESARROLLO <span>/</span> TECNOLOGÍA <i></i></p>
+        <h1 id="hero-title" lang="es">
+          <span class="hero-title-line">¡Bienvenidos!</span>
+          <span class="hero-title-line">Soy <em>Ana</em><span class="period">.</span></span>
+        </h1>
+        <p class="hero-description">Desarrolladora Full-Stack en formación, enfocada en construir soluciones digitales escalables mediante precisión, usabilidad y propósito.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#proyectos">Explorar proyectos <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="button button-light" data-cv>Descargar CV <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-download"/></svg></button>
+        </div>
+        <ul class="quick-stack" aria-label="Tecnologías principales">
+          <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-java"/></svg>Java</li>
+          <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-spring"/></svg>Spring Boot</li>
+          <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-js"/></svg>JavaScript</li>
+          <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-database"/></svg>SQL</li>
+          <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-git"/></svg>Git</li>
+        </ul>
+      </div>
+      <!-- Escena de sección: la imagen se aplica desde scenes.css; este espacio reserva la composición. -->
+      <div class="hero-visual visual-slot" aria-hidden="true">
+      </div>
+    </section>
+
+    <section class="capabilities" aria-label="Capacidades">
+      <article class="capability glass-card" style="--accent:#8a50d9;--tint:#f4ecff">
+        <svg aria-hidden="true" focusable="false" class="icon capability-icon"><use href="#i-code"/></svg>
+        <h2>Desarrollo<br>Full-Stack</h2>
+      </article>
+      <article class="capability glass-card" style="--accent:#4899be;--tint:#e9f6fb">
+        <svg aria-hidden="true" focusable="false" class="icon capability-icon"><use href="#i-layers"/></svg>
+        <h2>Arquitectura<br>de soluciones</h2>
+      </article>
+      <article class="capability glass-card" style="--accent:#37987b;--tint:#e8faf3">
+        <svg aria-hidden="true" focusable="false" class="icon capability-icon"><use href="#i-rocket"/></svg>
+        <h2>Rendimiento<br>y escalabilidad</h2>
+      </article>
+      <article class="capability glass-card" style="--accent:#c371a6;--tint:#fceef7">
+        <svg aria-hidden="true" focusable="false" class="icon capability-icon"><use href="#i-palette"/></svg>
+        <h2>Diseño de<br>experiencias</h2>
+      </article>
+      <article class="capability glass-card" style="--accent:#6953ce;--tint:#eeebff">
+        <svg aria-hidden="true" focusable="false" class="icon capability-icon"><use href="#i-brain"/></svg>
+        <h2>Aprendizaje<br>continuo</h2>
+      </article>
+    </section>
+
+    <section id="proyectos" class="projects section-anchor section-spacing" aria-labelledby="projects-title">
+      <div class="section-heading projects-heading">
+        <div class="section-index"><span>02 /</span><h2 id="projects-title">PROYECTOS<br>EN EXHIBICIÓN</h2></div>
+        <p class="section-statement">Proyectos que he creado<br>y sigo mejorando.</p>
+        <button class="button button-light" type="button" id="all-projects">Ver todos los proyectos <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-up-right"/></svg></button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card project-featured glass-card">
+          <figure class="project-cover featured-cover">
+            <img data-project-cover="tecno" src="assets/images/tecnocenter-inicio.webp" width="1347" height="688"
+                 alt="Captura de la página de inicio publicada de TecnoCenter, con un iPhone, el lema Tecnología que se siente y los beneficios de compra.">
+            <figcaption>Sitio publicado · Inicio</figcaption>
+          </figure>
+          <div class="project-info">
+            <div class="project-meta"><span class="project-id">EX – 01</span><span>E-commerce · Proyecto grupal</span></div>
+            <h3>TecnoCenter</h3>
+            <p>Tienda de celulares con catálogo, carrito y panel administrativo. Desarrollo de una experiencia de compra y gestión de productos.</p>
+            <div class="project-bottom">
+              <ul class="tags" aria-label="Tecnologías de TecnoCenter">
+                <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-java"/></svg>Java</li>
+                <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-spring"/></svg>Spring Boot</li>
+                <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-database"/></svg>SQL</li>
+              </ul>
+              <button class="button button-light project-open" data-project="tecno" type="button">Ver proyecto <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-up-right"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="project-card project-compact glass-card">
+          <figure class="project-cover compact-cover">
+            <img data-project-cover="planner" src="assets/images/aethris-inicio.webp" width="1363" height="852"
+                 alt="Captura del inicio publicado de AETHRIS: reloj, reproductor de música, estado de tareas y gráficas de productividad.">
+            <figcaption>Sitio publicado · Inicio</figcaption>
+          </figure>
+          <div class="project-info">
+            <div class="project-meta"><span class="project-id">EX – 02</span><span>Productividad</span></div>
+            <h3>AETHRIS · Task Planner</h3>
+            <p>Planificador de productividad con tareas, calendario, objetivos, notas, música y métricas.</p>
+            <div class="project-bottom">
+              <ul class="tags" aria-label="Tecnologías de AETHRIS"><li>JavaScript</li><li>HTML</li><li>SQL</li></ul>
+              <button type="button" class="text-button" data-project="planner">Ver proyecto <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-up-right"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="project-card project-compact project-text-card glass-card">
+          <div class="project-info">
+            <div class="project-meta"><span class="project-id">EX – 03</span><span>Proyecto de hackatón</span></div>
+            <h3>Choburguer</h3>
+            <p>Proyecto colaborativo desarrollado durante una hackatón.</p>
+            <ul class="project-features" aria-label="Características del proyecto Choburguer">
+              <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-check"/></svg>Trabajo en equipo</li>
+              <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-check"/></svg>Demo disponible</li>
+            </ul>
+            <div class="project-bottom">
+              <ul class="tags" aria-label="Proyecto de hackatón"><li>Hackatón</li></ul>
+              <button type="button" class="text-button" data-project="choburguer">Ver proyecto <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-up-right"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tecnologias" class="technology section-anchor section-spacing" aria-labelledby="tech-title">
+      <div class="section-index tech-heading"><span>03 /</span><h2 id="tech-title">TECNOLOGÍAS</h2><p>Tecnologías que uso<br>en mis proyectos.</p></div>
+      <ul class="tech-grid" aria-label="Tecnologías y herramientas">
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-java"/></svg><span>Java</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-spring"/></svg><span>Spring Boot</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-js"/></svg><span>JavaScript</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-html"/></svg><span>HTML</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-css"/></svg><span>CSS</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-bootstrap"/></svg><span>Bootstrap</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-database"/></svg><span>SQL</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-git"/></svg><span>Git</span></li>
+        <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-test"/></svg><span>Jest</span></li>
+      </ul>
+    </section>
+
+    <section id="sobre-mi" class="about has-visuals section-anchor section-spacing" aria-labelledby="about-title">
+      <div class="about-visual visual-slot" aria-hidden="true">
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">04 <span>/</span> SOBRE MÍ</p>
+        <h2 id="about-title">Comprender antes<br>de <em>codificar.</em></h2>
+        <p>Analizo los problemas, identifico necesidades reales y diseño soluciones lógicas, estructuradas y escalables. Me interesa desarrollar software que combine calidad técnica, funcionalidad y una experiencia de usuario bien pensada.</p>
+        <button class="button button-dark" id="about-more" type="button">Conocer mi enfoque <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+      <ul class="principles">
+        <li><span class="principle-icon glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-layers"/></svg></span><div><h3>Código organizado</h3><p>Trabajo para que sea claro y fácil de mantener.</p></div></li>
+        <li><span class="principle-icon glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-zap"/></svg></span><div><h3>Fácil de usar</h3><p>Me importa que las páginas sean claras e intuitivas.</p></div></li>
+        <li><span class="principle-icon glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-trend"/></svg></span><div><h3>Seguir aprendiendo</h3><p>Cada proyecto es una oportunidad para mejorar.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="contacto" class="contact has-visuals section-anchor section-spacing" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow">05 <span>/</span> CONTACTO</p>
+        <h2 id="contact-title">Construyamos algo<br>con <em>propósito.</em></h2>
+        <p>¿Tienes un proyecto, una oportunidad o simplemente quieres conversar? Será un gusto conectar.</p>
+        <div class="social-links">
+          <a id="github-link" href="https://github.com/Ann-Lizarazo" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-github"/></svg>GitHub</a>
+          <button type="button" id="linkedin-link" class="social-button"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-linkedin"/></svg>LinkedIn</button>
+          <a href="#contact-form" id="email-link"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-mail"/></svg>Correo</a>
+        </div>
+      </div>
+      <form id="contact-form" class="contact-form glass-card">
+        <div class="form-row">
+          <div class="field"><label for="name">Nombre</label><input id="name" name="name" placeholder="Tu nombre" required maxlength="100" autocomplete="name"></div>
+          <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" placeholder="tu@email.com" required maxlength="254" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="message">Mensaje</label><textarea id="message" name="message" placeholder="Cuéntame sobre tu idea..." maxlength="500" required rows="3"></textarea><span id="message-count" class="message-count" aria-live="polite">0 / 500</span></div>
+        <div class="form-bottom"><span id="contact-note" class="form-note">Prepara tu mensaje para copiarlo.</span><button type="submit" class="button button-dark" id="contact-submit">Preparar mensaje <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-arrow"/></svg></button></div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+      <div class="contact-visual visual-slot" aria-hidden="true">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="layout footer-inner">
+      <a class="brand footer-brand" href="#inicio" aria-label="Volver al inicio"><img src="assets/icons/logo.svg" alt="" width="46" height="34"><span class="brand-text"><strong>ANA C. LIZARAZO</strong><small>Desarrolladora Junior</small></span></a>
+      <small>© <span id="footer-year">2026</span> Ana C. Lizarazo. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><span class="eyebrow" id="dialog-kicker">PORTAFOLIO</span><button type="button" class="icon-button" id="dialog-close" aria-label="Cerrar ventana"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-close"/></svg></button></div>
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-content"></div>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </dialog>
+</body>
+</html>

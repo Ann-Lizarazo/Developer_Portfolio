@@ -1,0 +1,104 @@
+/* POSICIONAMIENTO ADAPTABLE DE LAS ESCENAS — sin recursos de la fase 02. */
+html { overflow-x: clip; }
+.hero,.capabilities,.projects,.technology,.about,.contact { position: relative; isolation: isolate; }
+/* Composición principal según la referencia: texto a la izquierda, diamante a la derecha. */
+.hero.has-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  align-items: center;
+  gap: clamp(12px, 2.7vw, 39px);
+  padding: clamp(30px, 4.4vw, 63px) 0 35px;
+}
+.hero.has-visuals .hero-copy { display: block; min-width: 0; container-type: inline-size; }
+.hero.has-visuals .hero-eyebrow { margin-bottom: 20px; }
+/* Size the title to its actual column rather than the viewport.
+   The gradient italic needs room for glyphs projecting past their advance. */
+.hero.has-visuals h1 {
+  font-size: clamp(34px, 6vw, 96px);
+  font-size: clamp(34px, 15.7cqi, 96px);
+  line-height: 1.08;
+  overflow: visible;
+}
+.hero.has-visuals .hero-title-line { white-space: nowrap; }
+.hero.has-visuals h1 em {
+  display: inline-block;
+  line-height: 1.16;
+  padding: .025em .11em .075em .035em;
+  margin-inline: -.035em -.065em;
+  vertical-align: baseline;
+  overflow: visible;
+}
+@media (forced-colors: active) {
+  .hero.has-visuals h1 em {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+.hero.has-visuals .hero-description { margin: 22px 0; max-width: 520px; }
+.hero.has-visuals .hero-actions { display: flex; }
+.hero.has-visuals .quick-stack { margin-top: 26px; }
+.hero.has-visuals .quick-stack li { font-size: 12px; padding-inline: 12px; }
+.hero.has-visuals .quick-stack li:first-child { padding-left: 0; }
+.hero.has-visuals .quick-stack .icon { width: 19px; height: 19px; }
+.visual-slot { display: flex; align-items: center; justify-content: center; position: relative; min-width: 0; isolation: isolate; }
+.hero-visual { min-height: 0; }
+
+/* About: independent cluster, no text is baked into the asset. */
+.about.has-visuals {
+  display: grid;
+  grid-template-columns: minmax(0,.71fr) minmax(0,1.10fr) minmax(0,.99fr);
+  gap: clamp(21px, 3vw, 43px);
+  align-items: center;
+}
+.about.has-visuals .about-visual { display: flex; }
+.about.has-visuals h2 { font-size: clamp(33px,3.1vw,47px); }
+.about.has-visuals .about-copy > p:not(.eyebrow) { font-size: 15px; }
+.about.has-visuals .principles li { gap: 12px; }
+.about.has-visuals .principles h3 { font-size: 15px; }
+.about.has-visuals .principles p { font-size: 13px; }
+
+/* Contact: artwork on its own third column; never overlaps the form. */
+.contact.has-visuals {
+  display: grid;
+  grid-template-columns: minmax(0,.94fr) minmax(0,1.4fr) minmax(0,.65fr);
+  gap: clamp(20px, 2.7vw, 38px);
+  align-items: center;
+}
+.contact.has-visuals h2 { font-size: clamp(33px,3vw,47px); }
+.contact.has-visuals .contact-visual { display: flex; }
+
+/* Fade to a neutral texture and give content priority at smaller viewports. */
+@media (max-width: 1120px) {
+  .hero.has-visuals .quick-stack li { padding-inline: 8px; }
+  .about.has-visuals { grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); gap: 24px 32px; }
+  .about.has-visuals .principles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+  .about.has-visuals .principles li { border: 1px solid var(--line); padding: 15px; align-items: flex-start; border-radius: 12px; background: rgba(255,255,255,.85); }
+  .about.has-visuals .principle-icon { width: 40px; height: 40px; }
+  .about.has-visuals .principle-icon .icon { width: 21px; height: 21px; }
+  .contact.has-visuals { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 22px 34px; align-items: start; }
+  .contact.has-visuals .contact-copy { grid-column: 1; grid-row: 1; }
+  .contact.has-visuals .contact-visual { grid-column: 1; grid-row: 2; }
+  .contact.has-visuals .contact-form { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+}
+@media (max-width: 760px) {
+  .hero.has-visuals { grid-template-columns: minmax(0,1fr); gap: 13px; padding: 42px 0 25px; }
+  @supports not (font-size: 1cqi) {
+    .hero.has-visuals h1 { font-size: clamp(34px, 11.8vw, 77px); }
+  }
+  .hero.has-visuals .hero-description { margin: 20px 0; }
+  .hero-visual { margin: 0 auto; width: 100%; }
+  .about.has-visuals { grid-template-columns: minmax(0,1fr); gap: 19px; }
+  .about.has-visuals .about-copy { grid-row: 1; }
+  .about.has-visuals .about-visual { grid-row: 2; }
+  .about.has-visuals .principles { grid-row: 3; grid-template-columns: 1fr; gap: 10px; }
+  .about.has-visuals .principles li { align-items: center; padding: 14px; }
+  .about.has-visuals h2,.contact.has-visuals h2 { font-size: 38px; }
+  .contact.has-visuals { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .contact.has-visuals .contact-copy { grid-row: 1; grid-column: 1; }
+  .contact.has-visuals .contact-form { grid-row: 2; grid-column: 1; }
+  .contact.has-visuals .contact-visual { grid-row: 3; grid-column: 1; }
+}
+@media (max-width: 375px) {
+  .hero.has-visuals .quick-stack li { font-size: 11px; padding-inline: 7px; }
+  .about.has-visuals h2,.contact.has-visuals h2 { font-size: 33px; }
+}
