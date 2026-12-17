@@ -201,3 +201,50 @@ html[data-theme="dark"] .capability { --plaque-theme: var(--plaque-dark); }
   }
   .theme-toggle { border: 1px solid ButtonText; }
 }
+
+/* En Sobre mí, solo el icono lleva una superficie de color. */
+html[data-theme] .about.has-visuals .principles li {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 0;
+  gap: 14px;
+}
+.principles li:nth-child(1) {
+  --icon-bg: #eee5ff;
+  --icon-ink: #6940a6;
+  --icon-edge: #d9c7f3;
+}
+.principles li:nth-child(2) {
+  --icon-bg: #dff3fa;
+  --icon-ink: #17647d;
+  --icon-edge: #bee1ee;
+}
+.principles li:nth-child(3) {
+  --icon-bg: #e0f3e9;
+  --icon-ink: #266b52;
+  --icon-edge: #c0e3d1;
+}
+html[data-theme="dark"] .principles li:nth-child(1) {
+  --icon-bg: #291d40;
+  --icon-ink: #d0aaff;
+  --icon-edge: #51396c;
+}
+html[data-theme="dark"] .principles li:nth-child(2) {
+  --icon-bg: #142d38;
+  --icon-ink: #8bdef5;
+  --icon-edge: #285263;
+}
+html[data-theme="dark"] .principles li:nth-child(3) {
+  --icon-bg: #173129;
+  --icon-ink: #8de1bc;
+  --icon-edge: #2e5947;
+}
+html[data-theme] .about.has-visuals .principle-icon {
+  background: var(--icon-bg);
+  border: 1px solid var(--icon-edge);
+  color: var(--icon-ink);
+  box-shadow: none;
+}
+html[data-theme] .about.has-visuals .principle-icon .icon { color: inherit; }
