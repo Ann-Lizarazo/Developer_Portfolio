@@ -1,0 +1,203 @@
+/* Tema y ajustes finales de adaptación. La versión clara conserva sus escenas. */
+.theme-toggle { flex-shrink: 0; border-radius: 50%; }
+.theme-moon, .theme-sun { display: none; }
+html[data-theme="dark"] .theme-sun,
+html[data-theme="light"] .theme-moon { display: block; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --scene-hero: url('../assets/images/scenes/01-inicio-dark.webp');
+  --scene-capabilities: url('../assets/images/scenes/02-capacidades-dark.webp');
+  --scene-projects: url('../assets/images/scenes/03-proyectos-dark.webp');
+  --scene-technology: url('../assets/images/scenes/04-tecnologias-dark.webp');
+  --scene-about: url('../assets/images/scenes/05-sobre-mi-dark.webp');
+  --scene-contact: url('../assets/images/scenes/06-contacto-dark.webp');
+  --scene-base: #080b19;
+  --page-background: #080b19;
+  --ink: #f1edfa;
+  --heading: #f4f1ff;
+  --muted: #d0cbe0;
+  --subtle: #b9b2cc;
+  --violet: #bd91ff;
+  --violet-light: #a26df4;
+  --surface: #15172b;
+  --line: #39344f;
+  --panel-edge: #50426e;
+  --panel-shadow: 0 4px 16px #02030b66;
+}
+html[data-theme="dark"] body { background: var(--scene-base); }
+html[data-theme="dark"] .site-header {
+  background: #0b0d1bea;
+  border-color: #39304d;
+  box-shadow: 0 2px 14px #0005;
+}
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .hero h1 .period { color: var(--muted); }
+html[data-theme="dark"] .nav-link.is-active,
+html[data-theme="dark"] .hero h1 { color: var(--heading); }
+html[data-theme="dark"] h1 em, html[data-theme="dark"] h2 em {
+  color: #c68dff;
+  background-image: linear-gradient(115deg, #79d6ff, #b88aff 44%, #ef83df 80%, #b68aff);
+}
+html[data-theme="dark"] .quick-stack li { border-color: #50445d; }
+html[data-theme="dark"] .quick-stack .icon,
+html[data-theme="dark"] .tech-card .icon { color: #e7ddff; }
+html[data-theme="dark"] .button-dark {
+  color: #fff;
+  background: linear-gradient(165deg,#64329b,#352151 60%,#281c42);
+  border-color: #a96be7;
+  box-shadow: 0 0 12px #9a4cff40, inset 0 1px 0 #e5c5ff55;
+}
+html[data-theme="dark"] .button-dark:hover {
+  background: linear-gradient(165deg,#7843b4,#452962);
+  border-color: #d2a4ff;
+}
+html[data-theme="dark"] .button-light,
+html[data-theme="dark"] .icon-button {
+  color: var(--ink);
+  background: linear-gradient(145deg,#222038,#131426);
+  border-color: #51466c;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+html[data-theme="dark"] .button-light:hover,
+html[data-theme="dark"] .icon-button:hover { background: #302447; border-color: #b489f4; }
+html[data-theme="dark"] .capability h2 {
+  color: #f5efff;
+  text-shadow: 0 1px 4px #090817;
+}
+html[data-theme="dark"] .capability-icon { color: #d8baff; }
+html[data-theme="dark"] .capability:nth-child(2) .capability-icon { color: #83ddff; }
+html[data-theme="dark"] .capability:nth-child(3) .capability-icon { color: #6ce7cc; }
+html[data-theme="dark"] .capability:nth-child(4) .capability-icon { color: #f3a5e7; }
+html[data-theme="dark"] .section-index span { color: var(--violet); }
+html[data-theme="dark"] .section-statement,
+html[data-theme="dark"] .about.has-visuals .principles li { border-color: var(--line); }
+html[data-theme="dark"] .glass-card,
+html[data-theme="dark"] .project-card {
+  background: linear-gradient(145deg,rgba(33,29,55,.94),rgba(15,17,35,.95));
+  border: 1px solid #50436d;
+  box-shadow: var(--panel-shadow), inset 0 1px 0 #ffffff0c;
+}
+html[data-theme="dark"] .capability.glass-card {
+  background-color: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme="dark"] .project-card:hover,
+html[data-theme="dark"] .tech-card:hover { border-color: #a376df; }
+html[data-theme="dark"] .project-id {
+  color: #f2ddff;
+  background: #52287d;
+}
+html[data-theme="dark"] .project-cover,
+html[data-theme="dark"] .featured-cover,
+html[data-theme="dark"] .compact-cover { background: #101224; border-color: #443957; }
+html[data-theme="dark"] .project-cover figcaption,
+html[data-theme="dark"] .dialog-preview figcaption {
+  background: #19182b;
+  border-color: var(--line);
+  color: var(--muted);
+}
+html[data-theme="dark"] .tags li,
+html[data-theme="dark"] .text-button,
+html[data-theme="dark"] .principle-icon,
+html[data-theme="dark"] .dialog-projects button {
+  color: var(--ink);
+  background: #211b35;
+  border-color: #4e4068;
+  box-shadow: none;
+}
+html[data-theme="dark"] .text-button:hover,
+html[data-theme="dark"] .dialog-projects button:hover { background: #34234e; color: #fff; }
+html[data-theme="dark"] .principle-icon .icon { color: #d0aaff; }
+html[data-theme="dark"] .about.has-visuals .principles li {
+  background: #17172c;
+  border-color: #44385b;
+}
+html[data-theme="dark"] .contact-form,
+html[data-theme="dark"] .detail-dialog,
+html[data-theme="dark"] .draft-message {
+  background: #17172c;
+  color: var(--ink);
+  border-color: #4b3d65;
+  box-shadow: var(--panel-shadow);
+}
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field textarea {
+  background: #101326;
+  color: var(--ink);
+  border-color: #504569;
+  box-shadow: none;
+}
+html[data-theme="dark"] .field input:focus,
+html[data-theme="dark"] .field textarea:focus { background: #19162e; border-color: #b78af4; }
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder { color: #aaa3bd; }
+html[data-theme="dark"] .form-status:not(:empty) { color: var(--muted); }
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .main-nav { background-color: #101122; border-color: #3d3452; }
+@media (min-width: 971px) {
+  html[data-theme="dark"] .main-nav { background-color: transparent; }
+}
+html[data-theme="dark"] .skip-link { background: #211b35; color: var(--ink); }
+html[data-theme="dark"] ::selection { background: #633994; color: #fff; }
+
+/* Las tarjetas móviles usan recortes individuales de las placas originales. */
+.capability:nth-child(1) { --plaque-light: url('../assets/images/scenes/capacidad-1-light.webp'); --plaque-dark: url('../assets/images/scenes/capacidad-1-dark.webp'); }
+.capability:nth-child(2) { --plaque-light: url('../assets/images/scenes/capacidad-2-light.webp'); --plaque-dark: url('../assets/images/scenes/capacidad-2-dark.webp'); }
+.capability:nth-child(3) { --plaque-light: url('../assets/images/scenes/capacidad-3-light.webp'); --plaque-dark: url('../assets/images/scenes/capacidad-3-dark.webp'); }
+.capability:nth-child(4) { --plaque-light: url('../assets/images/scenes/capacidad-4-light.webp'); --plaque-dark: url('../assets/images/scenes/capacidad-4-dark.webp'); }
+.capability:nth-child(5) { --plaque-light: url('../assets/images/scenes/capacidad-5-light.webp'); --plaque-dark: url('../assets/images/scenes/capacidad-5-dark.webp'); }
+html[data-theme="dark"] { --plaque-theme: var(--plaque-dark); }
+.capability { --plaque-theme: var(--plaque-light); }
+html[data-theme="dark"] .capability { --plaque-theme: var(--plaque-dark); }
+
+/* Centrar los iconos y las etiquetas sobre las placas de la escena. */
+@media (min-width: 761px) {
+  .capability:nth-child(1) { --label-offset: calc(var(--scene-width) * .027); }
+  .capability:nth-child(2) { --label-offset: calc(var(--scene-width) * .020); }
+  .capability:nth-child(3) { --label-offset: calc(var(--scene-width) * .007); }
+  .capability:nth-child(4) { --label-offset: calc(var(--scene-width) * -.009); }
+  .capability:nth-child(5) { --label-offset: calc(var(--scene-width) * -.021); }
+  .capability h2, .capability .capability-icon,
+  .capability:nth-child(4) h2, .capability:nth-child(5) h2 {
+    transform: translateX(var(--label-offset, 0px));
+  }
+}
+
+/* La cuadrícula se reorganiza después de las reglas de las escenas. */
+@media (max-width: 1200px) {
+  .tech-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+@media (max-width: 970px) {
+  .theme-toggle { order: 2; margin-left: auto; }
+  .menu-toggle { order: 3; margin-left: 0; }
+  .header-cv { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .capabilities { width: 100%; left: auto; transform: none; }
+  .tech-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .capability.glass-card,
+  .capability.glass-card:hover,
+  html[data-theme="dark"] .capability.glass-card {
+    background-image: var(--plaque-theme);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .capability:nth-child(4) h2,
+  .capability:nth-child(5) h2 { transform: none; }
+  .capability h2 { font-size: 13px; }
+  html[data-theme="dark"] .main-nav { background: #17152a; }
+}
+@media (max-width: 340px) {
+  .tech-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (forced-colors: active) {
+  html[data-theme="dark"] h1 em, html[data-theme="dark"] h2 em {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  .theme-toggle { border: 1px solid ButtonText; }
+}

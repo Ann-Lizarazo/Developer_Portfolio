@@ -6,6 +6,7 @@
   <meta name="description" content="Portafolio de Ana C. Lizarazo, desarrolladora web junior. Proyectos y conocimientos en JavaScript, HTML, CSS y Bootstrap.">
   <meta name="theme-color" content="#fafafd">
   <title>Ana C. Lizarazo | ¡Bienvenidos! Soy Ana.</title>
+  <script src="js/theme.js"></script>
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -13,6 +14,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/visuals.css">
   <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/theme.css">
   <script defer src="js/config.js"></script>
   <script defer src="js/projects.js"></script>
   <script defer src="js/main.js"></script>
@@ -50,6 +52,10 @@
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
   </svg>
 
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <div class="nav-shell layout">
@@ -64,6 +70,10 @@
         <a class="nav-link" href="#sobre-mi">Sobre mí</a>
         <a class="nav-link" href="#contacto">Contacto</a>
       </nav>
+      <button type="button" id="theme-toggle" class="icon-button theme-toggle" aria-label="Activar tema claro" title="Cambiar tema">
+        <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
       <button type="button" class="button button-dark header-cv" data-cv>Descargar CV <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-download"/></svg></button>
     </div>
   </header>
@@ -119,7 +129,7 @@
 
     <section id="proyectos" class="projects section-anchor section-spacing" aria-labelledby="projects-title">
       <div class="section-heading projects-heading">
-        <div class="section-index"><span>02 /</span><h2 id="projects-title">PROYECTOS<br>EN EXHIBICIÓN</h2></div>
+        <div class="section-index"><span>02 /</span><h2 id="projects-title">PROYECTOS<br> EN EXHIBICIÓN</h2></div>
         <p class="section-statement">Proyectos que he creado<br>y sigo mejorando.</p>
         <button class="button button-light" type="button" id="all-projects">Ver todos los proyectos <svg aria-hidden="true" focusable="false" class="icon"><use href="#i-up-right"/></svg></button>
       </div>
@@ -168,7 +178,7 @@
             <p>Proyecto colaborativo desarrollado durante una hackatón.</p>
             <ul class="project-features" aria-label="Características del proyecto Choburguer">
               <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-check"/></svg>Trabajo en equipo</li>
-              <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-check"/></svg>Demo disponible</li>
+              <li><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-check"/></svg>Repositorio disponible</li>
             </ul>
             <div class="project-bottom">
               <ul class="tags" aria-label="Proyecto de hackatón"><li>Hackatón</li></ul>
@@ -180,7 +190,7 @@
     </section>
 
     <section id="tecnologias" class="technology section-anchor section-spacing" aria-labelledby="tech-title">
-      <div class="section-index tech-heading"><span>03 /</span><h2 id="tech-title">TECNOLOGÍAS</h2><p>Tecnologías que uso<br>en mis proyectos.</p></div>
+      <div class="section-index tech-heading"><span>03 /</span><h2 id="tech-title">TECNOLOGÍAS</h2><p>Tecnologías que uso<br> en mis proyectos.</p></div>
       <ul class="tech-grid" aria-label="Tecnologías y herramientas">
         <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-java"/></svg><span>Java</span></li>
         <li class="tech-card glass-card"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-spring"/></svg><span>Spring Boot</span></li>

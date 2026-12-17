@@ -38,7 +38,7 @@ const PROJECTS = {
     description: 'Proyecto colaborativo desarrollado durante una hackatón.',
     highlights: [
       'Trabajo en equipo durante una hackatón.',
-      'Demo disponible para explorar el proyecto.'
+      'Código fuente disponible en GitHub.'
     ],
     technologies: []
   },
