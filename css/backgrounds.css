@@ -1,0 +1,83 @@
+/* Fondos de prueba. Las escenas conservan sus colores y se integran sobre negro o blanco. */
+:root {
+  --canvas: #fff;
+  --scene-key: none;
+  --scene-base: #fff;
+  --page-background: #fff;
+  --scene-hero: url('../assets/images/scenes/01-inicio-white.webp');
+  --scene-capabilities: url('../assets/images/scenes/02-capacidades-white.webp');
+  --scene-projects: url('../assets/images/scenes/03-proyectos-white.webp');
+  --scene-technology: url('../assets/images/scenes/04-tecnologias-white.webp');
+  --scene-about: url('../assets/images/scenes/05-sobre-mi-white.webp');
+  --scene-contact: url('../assets/images/scenes/06-contacto-white.webp');
+}
+html[data-theme="dark"] {
+  --canvas: #000;
+  --scene-key: url(#scene-black);
+  --scene-base: #000;
+  --page-background: #000;
+}
+.capability:nth-child(1) { --plaque-light: url('../assets/images/scenes/capacidad-1-white.webp'); }
+.capability:nth-child(2) { --plaque-light: url('../assets/images/scenes/capacidad-2-white.webp'); }
+.capability:nth-child(3) { --plaque-light: url('../assets/images/scenes/capacidad-3-white.webp'); }
+.capability:nth-child(4) { --plaque-light: url('../assets/images/scenes/capacidad-4-white.webp'); }
+.capability:nth-child(5) { --plaque-light: url('../assets/images/scenes/capacidad-5-white.webp'); }
+html, html body { background-color: var(--canvas); }
+html[data-theme="dark"] body { background: var(--canvas); }
+html[data-theme] .site-header,
+html[data-theme] .site-footer { background-color: var(--canvas); }
+
+.hero::before,
+.capabilities::before,
+.projects::before,
+.technology::before,
+.about::before,
+.contact::before {
+  background-color: transparent;
+  filter: var(--scene-key);
+}
+
+@media (max-width: 1120px) {
+  .about::before, .contact::before { background-color: transparent; }
+  .about.has-visuals .about-visual,
+  .contact.has-visuals .contact-visual { filter: var(--scene-key); }
+}
+@media (max-width: 1200px) {
+  /* La decoración se filtra por separado para mantener nítidas las etiquetas. */
+  .tech-grid {
+    position: relative;
+    isolation: isolate;
+    background: none;
+  }
+  .tech-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--scene-technology) no-repeat right center / 135% auto;
+    filter: var(--scene-key);
+    pointer-events: none;
+  }
+}
+@media (max-width: 760px) {
+  .hero.has-visuals .hero-visual { filter: var(--scene-key); }
+  .capability.glass-card,
+  html[data-theme="dark"] .capability.glass-card {
+    isolation: isolate;
+    background-image: none;
+  }
+  .capability.glass-card::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--plaque-theme) no-repeat center / 100% 100%;
+    filter: var(--scene-key);
+    pointer-events: none;
+  }
+}
+@media (max-width: 510px) {
+  .tech-grid::before { background-size: auto 100%; }
+}

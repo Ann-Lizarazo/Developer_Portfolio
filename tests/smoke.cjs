@@ -17,6 +17,7 @@ const { pathToFileURL } = require('node:url');
     await page.evaluate(() => document.fonts.ready);
 
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor), 'rgb(0, 0, 0)');
     assert.equal(await page.locator('.tech-card').count(), 9);
     for (const width of [1440, 1200, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
@@ -26,6 +27,7 @@ const { pathToFileURL } = require('node:url');
 
     await page.locator('#theme-toggle').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    assert.equal(await page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor), 'rgb(255, 255, 255)');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     await page.locator('#menu-toggle').click();
