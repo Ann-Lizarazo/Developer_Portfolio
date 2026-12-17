@@ -17,6 +17,12 @@ html[data-theme="dark"] {
   --scene-base: #000;
   --page-background: #000;
 }
+/* Reflejos más suaves en el tema claro, sin alterar textos ni controles. */
+html[data-theme="light"] :is(.hero, .capabilities, .projects, .technology, .about, .contact, .tech-grid, .capability)::before,
+html[data-theme="light"] :is(.hero-visual, .about-visual, .contact-visual) {
+  opacity: .78;
+  filter: saturate(.8);
+}
 .capability:nth-child(1) { --plaque-light: url('../assets/images/scenes/capacidad-1-white.webp'); }
 .capability:nth-child(2) { --plaque-light: url('../assets/images/scenes/capacidad-2-white.webp'); }
 .capability:nth-child(3) { --plaque-light: url('../assets/images/scenes/capacidad-3-white.webp'); }
